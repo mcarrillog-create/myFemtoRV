@@ -30,7 +30,10 @@ module femtoRV32_bench(
 `endif
 
 `ifdef NRV_IO_BUTTONS
-    input [3:0] BUTTONS,
+    // Control NES: lo emula SIM/sim_main.cpp con el teclado del PC
+    output nes_latch,
+    output nes_clock,
+    input  nes_data,
 `endif
 
 `ifdef NRV_IO_UART
@@ -62,7 +65,8 @@ module femtoRV32_bench();
 `endif
 
 `ifdef NRV_IO_BUTTONS
-    wire [3:0] BUTTONS;
+    wire nes_latch, nes_clock;
+    wire nes_data = 1'b1; // sin control: DATA en alto = nada presionado
 `endif
 
 `ifdef NRV_IO_UART
@@ -107,7 +111,9 @@ femtosoc uut (
     .RESET(RESET),
 
 `ifdef NRV_IO_BUTTONS
-  .BUTTONS(BUTTONS),
+    .nes_latch(nes_latch),
+    .nes_clock(nes_clock),
+    .nes_data(nes_data),
 `endif
 
 `ifdef NRV_IO_UART
