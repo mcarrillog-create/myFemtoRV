@@ -1,23 +1,6 @@
 #include "spaceInvaders.h"
 
-/* Space Invaders para la pantalla HUB75 de 64x64 (estructura igual a
- * pong.c), con la logica del de software_juegos: formacion de 4x6 aliens que
- * acelera, barreras que se rompen, ovni, oleadas que empiezan mas abajo y
- * disparos de los aliens que a veces apuntan a la nave.
- *
- * Pantalla: franja de 7 px arriba con el puntaje y las vidas; debajo, la
- * partida. Sprites y pantallas en si_assets.h.
- *
- * Controles: izquierda/derecha mantenidas mueven la nave y A (o arriba)
- * mantenido dispara; se puede hacer todo a la vez porque se lee el estado del
- * mando (buttons_held). Start pausa y B vuelve al menu de modos. Los modos
- * de 2 jugadores necesitan un segundo control o el enlace entre consolas:
- * por ahora todos se juegan como 1 PLAYER.
- *
- * Tiempo: main.c llama a si_tick cada GAME_TICK_MS (20 ms) y la logica
- * avanza en pasos de SI_STEP_MS (16 ms), los mismos del juego original.
- *
- * Dibujo: el fondo y las barreras van en LAYER_BG; lo que se mueve, en
+/* el fondo y las barreras van en LAYER_BG; lo que se mueve, en
  * LAYER_SPRITE. En cada paso se borra solo lo que cambio y se vuelve a pintar
  * lo que quedo debajo de lo borrado.
  */
