@@ -6,6 +6,8 @@
 #include "games/roadFigthers.h"
 #include "games/snake.c"
 #include "games/snake.h"
+#include "games/spaceInvaders.c"
+#include "games/spaceInvaders.h"
 #include "include/hub75.h"
 #include <stdint.h>
 
@@ -23,7 +25,8 @@ static const GameOps games[GAMES_COUNT] = {
     [BREAKOUT] = {0, 0, 0, 0, 0, 0, 0},
     [SNAKE] = {snake_init, snake_input, snake_tick, snake_render,
                snake_mode_menu, snake_pause, snake_over},
-    [SPACE_INVADERS] = {0, 0, 0, 0, 0, 0, 0},
+    [SPACE_INVADERS] = {si_init, si_input, si_tick, si_render, si_mode_menu,
+                        si_pause, si_over},
     [PONG] = {pong_init, pong_input, pong_tick, pong_render, pong_mode_menu,
               pong_pause, pong_game_over},
 };
