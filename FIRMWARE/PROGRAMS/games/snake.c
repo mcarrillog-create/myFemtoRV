@@ -239,8 +239,7 @@ int snake_input(int key) {
   case BTN_RIGHT:
     snake_queue_turn(SNAKE_RIGHT);
     break;
-  case BTN_A:
-  case BTN_START:
+  case BTN_START: /* pausa; en la pausa, Start reanuda (main.c) */
     return GAME_REQ_PAUSE;
   case BTN_B: /* como en Pong: B vuelve al menu de modos */
     return GAME_EXIT_MODE;

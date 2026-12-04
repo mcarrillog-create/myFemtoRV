@@ -191,7 +191,7 @@ static void handle_key(int key) {
   case PAUSE:
     switch (key) {
     case BTN_A:
-    case BTN_START: /* Start tambien reanuda (Space Invaders pausa con Start) */
+    case BTN_START: /* Start reanuda: Snake y Space Invaders pausan con Start */
       enter_screen(GAME);
       break;
     case BTN_B:
