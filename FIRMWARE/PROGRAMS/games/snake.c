@@ -1,25 +1,5 @@
 #include "snake.h"
 
-/* Snake para la pantalla HUB75 de 64x64 (estructura igual a pong.c).
- *
- * Pantalla: franja de 6 px arriba con el puntaje (izquierda) y el record
- * (derecha); debajo, el tablero de 32x29 casillas de 2x2 px. Los bordes se
- * traspasan: al salir por un lado se entra por el opuesto. La partida
- * termina al chocar con el propio cuerpo.
- *
- * Controles: flechas para girar, A (o Start) pausa, B vuelve al menu de
- * modos. Los modos de 2 jugadores necesitan un segundo control o el enlace
- * entre consolas, que todavia no existen: por ahora todos se juegan como
- * 1 PLAYER.
- *
- * Tiempo: main.c llama a snake_tick cada GAME_TICK_MS (20 ms); la serpiente
- * avanza una casilla cada snake_step_ms y acelera con cada manzana.
- *
- * Dibujo: el fondo va en LAYER_BG; la serpiente, la manzana y los numeros en
- * LAYER_SPRITE. En cada paso solo se borra la cola, el cuello pasa a color
- * de cuerpo y se pinta la cabeza.
- */
-
 #define SNAKE_TICK_MS 20 /* GAME_TICK_MS de main.c */
 #define SNAKE_CELL 2
 #define SNAKE_GRID_W 32
