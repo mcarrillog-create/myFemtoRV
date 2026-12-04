@@ -4,6 +4,8 @@
 #include "games/pong.h"
 #include "games/roadFigthers.c"
 #include "games/roadFigthers.h"
+#include "games/snake.c"
+#include "games/snake.h"
 #include "include/hub75.h"
 #include <stdint.h>
 
@@ -19,7 +21,8 @@ static const GameOps games[GAMES_COUNT] = {
     [ROADF] = {roadF_init, roadF_input, 0, roadF_render, roadF_mode_menu, 0, 0},
     [TETRIS] = {0, 0, 0, 0, 0, 0, 0},
     [BREAKOUT] = {0, 0, 0, 0, 0, 0, 0},
-    [SNAKE] = {0, 0, 0, 0, 0, 0, 0},
+    [SNAKE] = {snake_init, snake_input, snake_tick, snake_render,
+               snake_mode_menu, snake_pause, snake_over},
     [SPACE_INVADERS] = {0, 0, 0, 0, 0, 0, 0},
     [PONG] = {pong_init, pong_input, pong_tick, pong_render, pong_mode_menu,
               pong_pause, pong_game_over},
