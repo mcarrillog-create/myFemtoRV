@@ -14,7 +14,7 @@ BENCH.icarus:
 	vvp femtosoc_bench.vvp
 
 BENCH.verilator:
-	verilator -DBENCH_VERILATOR --top-module femtoRV32_bench \
+	verilator -Wno-fatal -DBENCH_VERILATOR --top-module femtoRV32_bench \
          -IRTL -IRTL/PROCESSOR -IRTL/DEVICES -IRTL/PLL  \
 	 -CFLAGS '-O3 -march=native -I../SIM' -LDFLAGS '-lglfw -lGL' \
          -FI FPU_funcs.h \
